@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08452c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>دليل المملكة</title>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+/* Layout: app shell — sticky header, tabbed sections, bottom tab bar on phone */
+:root{
+  --bg:#f3f5f1; --surface:#ffffff; --ink:#15231c; --muted:#5b6b62;
+  --green:#0d6b43; --green-deep:#08452c; --brass:#a8822f; --line:#dbe3dc; --chip:#e6efe8;
+  --display:"SF Arabic","Geeza Pro","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+  --body:"SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1612; --surface:#16211b; --ink:#e7eee9; --muted:#9db0a4;
+  --green:#3fb57d; --green-deep:#0a3a25; --brass:#d4ae5c; --line:#26362d; --chip:#1d2c24; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1612; --surface:#16211b; --ink:#e7eee9; --muted:#9db0a4;
+  --green:#3fb57d; --green-deep:#0a3a25; --brass:#d4ae5c; --line:#26362d; --chip:#1d2c24; color-scheme:dark}
+*{box-sizing:border-box}
+html{direction:rtl}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--green-deep)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green-deep);color:#f4f1e6}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{width:38px;height:38px;flex:none}
+header h1{font-family:var(--display);font-size:1.35rem;margin:0;font-weight:700;line-height:1.2}
+header p{margin:0;font-size:.8rem;opacity:.75;line-height:1.3}
+nav.tabs{background:var(--green-deep);border-top:1px solid rgba(255,255,255,.1)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px;scrollbar-width:none}
+nav.tabs button{flex:none;font:inherit;font-size:.9rem;border:0;border-radius:999px;padding:6px 14px;background:transparent;color:#d8e6dd;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:#f4f1e6;color:#08452c;font-weight:700}
+nav.tabs button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+main{padding-block:20px 60px}
+section{display:grid;gap:18px}
+h2{font-family:var(--display);font-size:1.6rem;margin:0;color:var(--green);text-wrap:balance;line-height:1.4}
+h3{font-family:var(--display);font-size:1.15rem;margin:0;line-height:1.5}
+p{margin:0}
+.lead{color:var(--muted);max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-family:var(--display);font-size:1.2rem;color:var(--green);line-height:1.4}
+.fact span{font-size:.82rem;color:var(--muted)}
+.hero{background:var(--green);color:#fff;border-radius:16px;padding:22px;display:grid;gap:8px}
+.hero h2{color:#fff;font-size:1.8rem}
+.hero p{opacity:.92;max-width:60ch}
+.eyebrow{font-size:.78rem;letter-spacing:.03em;color:var(--brass);font-weight:700}
+.hero .eyebrow{color:#f0d68e}
+/* timeline */
+.timeline{display:grid;gap:0;border-inline-start:3px solid var(--line);margin-inline-start:8px}
+.ev{position:relative;padding:0 22px 22px 0}
+.ev::before{content:"";position:absolute;right:-9.5px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--green)}
+.ev.major::before{background:var(--brass);border-color:var(--brass)}
+.ev .yr{font-family:var(--display);font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.ev .hj{font-size:.8rem;color:var(--muted);margin-inline-start:6px}
+.ev h3{margin-top:2px}
+.ev p{color:var(--muted);font-size:.95rem}
+/* kings */
+.king{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;cursor:pointer;text-align:right;font:inherit;color:inherit;width:100%}
+.num{width:52px;height:52px;border-radius:12px;background:var(--chip);color:var(--green);display:grid;place-items:center;font-family:var(--display);font-size:1.4rem;font-weight:700}
+.king .meta{font-size:.85rem;color:var(--muted)}
+.king .more{display:none;margin-top:10px}
+.king.open .more{display:block}
+.king ul{margin:6px 0 0;padding-inline-start:20px}
+.king li{margin-bottom:4px}
+.king .toggle{font-size:.8rem;color:var(--brass);font-weight:700}
+.now{display:inline-block;background:var(--brass);color:#fff;font-size:.72rem;border-radius:999px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+/* grid lists */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid2 .card{display:grid;gap:4px;align-content:start}
+.card small{color:var(--muted);font-size:.85rem;line-height:1.7}
+.tag{display:inline-block;background:var(--chip);color:var(--green);font-size:.75rem;border-radius:6px;padding:0 8px;font-weight:700}
+.search{width:100%;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+/* quiz */
+.q{display:grid;gap:10px}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:right;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.opts button.right{background:#d7f0e1;border-color:#2f9a63;color:#0b4a2c}
+.opts button.wrong{background:#f7dcdc;border-color:#c45555;color:#6d1d1d}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;background:var(--green);color:#fff;cursor:pointer;justify-self:start}
+.progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brass);transition:width .3s}
+.note{font-size:.8rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0d6b43"/><path d="M20 8v17" stroke="#f0d68e" stroke-width="2"/><path d="M20 10c-4 0-7 2-9 5 3-1 6-1 9 0 3-1 6-1 9 0-2-3-5-5-9-5z" fill="#f0d68e"/><path d="M11 32l18-6M29 32l-18-6" stroke="#f4f1e6" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><h1>دليل المملكة</h1><p>تاريخ المملكة العربية السعودية وملوكها ومعالمها</p></div>
+  </div>
+  <nav class="tabs" aria-label="الأقسام"><div class="wrap" role="tablist">
+    <button role="tab" data-t="home" aria-selected="true">نظرة عامة</button>
+    <button role="tab" data-t="history">التاريخ</button>
+    <button role="tab" data-t="kings">الملوك</button>
+    <button role="tab" data-t="regions">المناطق</button>
+    <button role="tab" data-t="symbols">الرموز والمناسبات</button>
+    <button role="tab" data-t="heritage">التراث</button>
+    <button role="tab" data-t="places">المعالم السياحية</button>
+    <button role="tab" data-t="food">المأكولات الشعبية</button>
+    <button role="tab" data-t="culture">الثقافة الشعبية</button>
+    <button role="tab" data-t="vision">رؤية 2030</button>
+    <button role="tab" data-t="quiz">اختبر نفسك</button>
+  </div></nav>
+</header>
+
+<main class="wrap">
+
+<section id="home">
+  <div class="hero">
+    <span class="eyebrow">المملكة العربية السعودية</span>
+    <h2>قلب العالم الإسلامي وأكبر دول شبه الجزيرة العربية</h2>
+    <p>تأسست الدولة السعودية الأولى عام 1727م في الدرعية، وأعلن الملك عبدالعزيز توحيد البلاد باسم المملكة العربية السعودية في 23 سبتمبر 1932م. تضم المملكة الحرمين الشريفين في مكة المكرمة والمدينة المنورة.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>الرياض</b><span>العاصمة</span></div>
+    <div class="fact"><b>≈ 2.15 مليون كم²</b><span>المساحة</span></div>
+    <div class="fact"><b>≈ 35.3 مليون</b><span>السكان (تعداد 2022)</span></div>
+    <div class="fact"><b>13 منطقة</b><span>التقسيم الإداري</span></div>
+    <div class="fact"><b>الريال السعودي</b><span>العملة</span></div>
+    <div class="fact"><b>العربية</b><span>اللغة الرسمية</span></div>
+    <div class="fact"><b>ملكي</b><span>نظام الحكم</span></div>
+    <div class="fact"><b>+966</b><span>رمز الاتصال</span></div>
+  </div>
+  <div class="card">
+    <h3>القيادة الحالية</h3>
+    <p>خادم الحرمين الشريفين <b>الملك سلمان بن عبدالعزيز آل سعود</b>، سابع ملوك المملكة، تولى الحكم في 23 يناير 2015م.<br>
+    صاحب السمو الملكي <b>الأمير محمد بن سلمان</b>، ولي العهد منذ 21 يونيو 2017م ورئيس مجلس الوزراء منذ 27 سبتمبر 2022م.</p>
+  </div>
+  <div class="card">
+    <h3>الجغرافيا</h3>
+    <p class="lead">تشغل المملكة نحو أربعة أخماس شبه الجزيرة العربية. يحدها البحر الأحمر غرباً والخليج العربي شرقاً، وتجاورها الأردن والعراق والكويت شمالاً، وقطر والإمارات والبحرين شرقاً، وعُمان واليمن جنوباً. فيها صحراء الربع الخالي، أكبر صحراء رملية متصلة في العالم، وصحراء النفود والدهناء، وجبال السروات في الجنوب الغربي.</p>
+  </div>
+</section>
+
+<section id="history" hidden>
+  <h2>المراحل التاريخية</h2>
+  <p class="lead">مرّت الدولة السعودية بثلاث مراحل، من الدرعية إلى المملكة الحديثة.</p>
+  <div class="timeline">
+    <div class="ev major"><span class="yr">1727م</span><span class="hj">1139هـ</span><h3>تأسيس الدولة السعودية الأولى</h3><p>تولى الإمام محمد بن سعود الحكم في الدرعية، ويُحتفل بهذا التاريخ اليوم بيوم التأسيس.</p></div>
+    <div class="ev"><span class="yr">1744م</span><span class="hj">1157هـ</span><h3>الاتفاق مع الشيخ محمد بن عبدالوهاب</h3><p>تعاون الإمام محمد بن سعود مع الشيخ محمد بن عبدالوهاب في الدعوة الإصلاحية، فاتسع نفوذ الدولة.</p></div>
+    <div class="ev"><span class="yr">1818م</span><span class="hj">1233هـ</span><h3>سقوط الدرعية</h3><p>انتهت الدولة الأولى بعد حملة إبراهيم باشا العسكرية واستسلام الإمام عبدالله بن سعود.</p></div>
+    <div class="ev major"><span class="yr">1824م</span><span class="hj">1240هـ</span><h3>الدولة السعودية الثانية</h3><p>أسسها الإمام تركي بن عبدالله واتخذ الرياض عاصمة لها.</p></div>
+    <div class="ev"><span class="yr">1891م</span><span class="hj">1309هـ</span><h3>نهاية الدولة الثانية</h3><p>انتقل الإمام عبدالرحمن بن فيصل وأسرته إلى الكويت، ومعهم الشاب عبدالعزيز.</p></div>
+    <div class="ev major"><span class="yr">1902م</span><span class="hj">5 شوال 1319هـ</span><h3>استرداد الرياض</h3><p>دخل الملك عبدالعزيز الرياض مع رجاله، فبدأت الدولة السعودية الثالثة ومسيرة التوحيد.</p></div>
+    <div class="ev"><span class="yr">1913–1926م</span><h3>ضم الأحساء ثم الحجاز</h3><p>ضُمت الأحساء عام 1913م، وحائل عام 1921م، والحجاز عام 1925م، وأصبح عبدالعزيز ملكاً على الحجاز عام 1926م.</p></div>
+    <div class="ev major"><span class="yr">23 سبتمبر 1932م</span><span class="hj">21 جمادى الأولى 1351هـ</span><h3>إعلان المملكة العربية السعودية</h3><p>توحدت البلاد تحت اسم المملكة العربية السعودية، وأصبح هذا اليوم اليوم الوطني.</p></div>
+    <div class="ev"><span class="yr">1938م</span><h3>اكتشاف النفط</h3><p>تدفق النفط بكميات تجارية من بئر الدمام رقم 7، فتغيّر اقتصاد البلاد.</p></div>
+    <div class="ev"><span class="yr">1945م</span><h3>عضو مؤسس في الأمم المتحدة وجامعة الدول العربية</h3><p>شاركت المملكة في تأسيس المنظمتين في العام نفسه.</p></div>
+    <div class="ev"><span class="yr">1960م</span><h3>تأسيس أوبك</h3><p>المملكة من الدول الخمس المؤسسة لمنظمة الدول المصدرة للنفط.</p></div>
+    <div class="ev"><span class="yr">1981م</span><h3>مجلس التعاون الخليجي</h3><p>تأسس المجلس ومقر أمانته العامة في الرياض.</p></div>
+    <div class="ev"><span class="yr">1992م</span><h3>النظام الأساسي للحكم</h3><p>صدر النظام الأساسي للحكم ونظام مجلس الشورى ونظام المناطق.</p></div>
+    <div class="ev"><span class="yr">2016م</span><h3>إطلاق رؤية 2030</h3><p>خطة وطنية لتنويع الاقتصاد وتقليل الاعتماد على النفط.</p></div>
+    <div class="ev major"><span class="yr">2030م و2034م</span><h3>إكسبو الرياض وكأس العالم</h3><p>فازت الرياض باستضافة إكسبو 2030، وتستضيف المملكة كأس العالم لكرة القدم 2034.</p></div>
+  </div>
+</section>
+
+<section id="kings" hidden>
+  <h2>ملوك المملكة</h2>
+  <p class="lead">حكم المملكة منذ توحيدها سبعة ملوك: الملك المؤسس عبدالعزيز ثم ستة من أبنائه. اضغط على أي ملك لعرض أبرز إنجازاته.</p>
+  <div id="kingList" style="display:grid;gap:12px"></div>
+</section>
+
+<section id="regions" hidden>
+  <h2>المناطق الإدارية</h2>
+  <p class="lead">تنقسم المملكة إلى 13 منطقة إدارية، لكل منطقة أمير وعاصمة.</p>
+  <input class="search" id="regionSearch" type="search" placeholder="ابحث عن منطقة أو مدينة…" aria-label="ابحث عن منطقة">
+  <div class="grid2" id="regionList"></div>
+</section>
+
+<section id="symbols" hidden>
+  <h2>الرموز الوطنية والمناسبات</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag">العلم</span><h3>العلم السعودي</h3><small>أرضية خضراء تتوسطها شهادة التوحيد «لا إله إلا الله محمد رسول الله» وتحتها سيف مسلول. لا يُنكّس العلم أبداً لاحتوائه على الشهادة.</small></div>
+    <div class="card"><span class="tag">الشعار</span><h3>النخلة والسيفان</h3><small>نخلة تمثل النماء والحياة، وسيفان متقاطعان يرمزان إلى القوة والعدل.</small></div>
+    <div class="card"><span class="tag">النشيد</span><h3>«سارعي للمجد والعلياء»</h3><small>النشيد الوطني من كلمات الشاعر إبراهيم خفاجي، اعتُمد عام 1984م، ولحنه عبدالرحمن الخطيب.</small></div>
+    <div class="card"><span class="tag">22 فبراير</span><h3>يوم التأسيس</h3><small>ذكرى تأسيس الدولة السعودية الأولى عام 1727م على يد الإمام محمد بن سعود. يُحتفل به منذ عام 2022م.</small></div>
+    <div class="card"><span class="tag">11 مارس</span><h3>يوم العلم</h3><small>ذكرى إقرار الملك عبدالعزيز العلم بشكله الحالي عام 1937م. يُحتفل به منذ عام 2023م.</small></div>
+    <div class="card"><span class="tag">23 سبتمبر</span><h3>اليوم الوطني</h3><small>ذكرى توحيد المملكة وإعلان اسمها عام 1932م.</small></div>
+    <div class="card"><span class="tag">لقب الملك</span><h3>خادم الحرمين الشريفين</h3><small>اتخذه الملك فهد لقباً رسمياً عام 1986م بدلاً من «صاحب الجلالة»، وسار عليه من بعده.</small></div>
+    <div class="card"><span class="tag">الطائر والحيوان</span><h3>الصقر والإبل والخيل العربية</h3><small>رموز أصيلة في ثقافة الجزيرة العربية، ولكل منها مهرجانات كبرى مثل مهرجان الملك عبدالعزيز للإبل.</small></div>
+  </div>
+</section>
+
+<section id="heritage" hidden>
+  <h2>مواقع التراث العالمي</h2>
+  <p class="lead">سجّلت منظمة اليونسكو عدداً من مواقع المملكة في قائمة التراث العالمي.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">2008م · العُلا</span><h3>الحِجر (مدائن صالح)</h3><small>أول موقع سعودي في القائمة، فيه مقابر الأنباط المنحوتة في الصخر.</small></div>
+    <div class="card"><span class="tag">2010م · الرياض</span><h3>حي الطريف في الدرعية</h3><small>عاصمة الدولة السعودية الأولى، وطراز بنائه نجدي من الطين.</small></div>
+    <div class="card"><span class="tag">2014م · مكة المكرمة</span><h3>جدة التاريخية</h3><small>بوابة الحجاج عبر البحر، ومبانيها من الحجر المنقبي والرواشين الخشبية.</small></div>
+    <div class="card"><span class="tag">2015م · حائل</span><h3>الفنون الصخرية في حائل</h3><small>نقوش في جبة والشويمس تعود إلى آلاف السنين.</small></div>
+    <div class="card"><span class="tag">2018م · الشرقية</span><h3>واحة الأحساء</h3><small>من أكبر واحات النخيل في العالم، وفيها عيون وقنوات مياه قديمة.</small></div>
+    <div class="card"><span class="tag">2021م · نجران</span><h3>منطقة حِمى الثقافية</h3><small>نقوش صخرية على طريق القوافل القديم.</small></div>
+    <div class="card"><span class="tag">2023م · الربع الخالي</span><h3>عروق بني معارض</h3><small>أول موقع طبيعي سعودي في القائمة، محمية للمها العربي والغزلان.</small></div>
+    <div class="card"><span class="tag">2024م · الرياض</span><h3>منطقة الفاو الأثرية</h3><small>عاصمة مملكة كِندة القديمة على حافة الربع الخالي.</small></div>
+  </div>
+</section>
+
+<section id="places" hidden>
+  <h2>المعالم السياحية</h2>
+  <p class="lead">من الحرمين الشريفين إلى جبال الجنوب وصخور العلا، أبرز الأماكن التي تستحق الزيارة.</p>
+  <input class="search" id="placeSearch" type="search" placeholder="ابحث عن معلم أو مدينة…" aria-label="ابحث عن معلم">
+  <div class="grid2" id="placeList"></div>
+</section>
+
+<section id="food" hidden>
+  <h2>المأكولات الشعبية</h2>
+  <p class="lead">لكل منطقة أطباقها، ويجمعها كلها الكرم وتقديم القهوة والتمر للضيف.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">في كل المناطق</span><h3>الكبسة</h3><small>الطبق الوطني الأشهر: أرز مطبوخ مع اللحم أو الدجاج وبهارات الكبسة، ويُزيَّن بالمكسرات والزبيب.</small></div>
+    <div class="card"><span class="tag">الجنوب وكل المناطق</span><h3>المندي والمظبي</h3><small>لحم أو دجاج يُطهى في حفرة تحت الأرض (المندي) أو على الحجر الساخن (المظبي)، ويقدم مع الأرز.</small></div>
+    <div class="card"><span class="tag">نجد</span><h3>الجريش</h3><small>قمح مجروش يُطبخ مع اللبن أو المرق حتى يصبح ناعماً، ويُزيَّن بالبصل المحمّر.</small></div>
+    <div class="card"><span class="tag">نجد</span><h3>القرصان والمرقوق والمطازيز</h3><small>أطباق من عجين القمح الرقيق تُطهى في مرق اللحم والخضار، وهي وجبات الشتاء المفضلة.</small></div>
+    <div class="card"><span class="tag">الحجاز</span><h3>المطبّق</h3><small>عجينة رقيقة محشوة باللحم المفروم والبيض والكراث أو بالموز، وتُقلى على الصاج.</small></div>
+    <div class="card"><span class="tag">الحجاز والطائف</span><h3>السليق</h3><small>أرز يُطبخ بالحليب ومرق الدجاج حتى يصبح كريمياً، ويُقدَّم مع الدجاج المحمّر.</small></div>
+    <div class="card"><span class="tag">الحجاز</span><h3>الفول والتميس</h3><small>فطور شعبي: فول مدمّس بالكمون والزيت مع خبز التميس الخارج من التنور.</small></div>
+    <div class="card"><span class="tag">الجنوب</span><h3>العريكة</h3><small>خبز البر المعجون بالسمن والعسل، ويُقدَّم ساخناً مع التمر.</small></div>
+    <div class="card"><span class="tag">الحجاز</span><h3>المعصوب</h3><small>خبز مقطّع مع الموز المهروس والعسل والقشطة.</small></div>
+    <div class="card"><span class="tag">الشرقية ونجد</span><h3>الحنيني</h3><small>تمر يُعجن مع خبز البر والسمن والهيل، وجبة دافئة في الشتاء.</small></div>
+    <div class="card"><span class="tag">رمز الضيافة</span><h3>القهوة السعودية والتمر</h3><small>قهوة بالهيل والزعفران تُصب في الفنجان باليد اليسرى وتُقدَّم باليمنى. سُمّي عام 2022م «عام القهوة السعودية».</small></div>
+    <div class="card"><span class="tag">أصناف التمور</span><h3>السكري والخلاص والعجوة</h3><small>من أشهر التمور: السكري في القصيم، والخلاص في الأحساء، والعجوة في المدينة المنورة.</small></div>
+  </div>
+</section>
+
+<section id="culture" hidden>
+  <h2>الثقافة الشعبية</h2>
+  <p class="lead">فنون وحِرف تناقلتها الأجيال، وسُجّل عدد منها في قائمة اليونسكو للتراث غير المادي.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">نجد · اليونسكو 2015م</span><h3>العرضة السعودية</h3><small>رقصة الحرب التقليدية بالسيوف والطبول والشعر، وتؤدى في المناسبات الوطنية والأعياد.</small></div>
+    <div class="card"><span class="tag">الحجاز · اليونسكو 2016م</span><h3>المزمار</h3><small>فن حجازي يؤدى بالعصي على إيقاع الطبول.</small></div>
+    <div class="card"><span class="tag">عسير · اليونسكو 2017م</span><h3>القط العسيري</h3><small>نقش ملوّن ترسمه النساء على جدران البيوت من الداخل بأشكال هندسية.</small></div>
+    <div class="card"><span class="tag">البادية · اليونسكو 2020م</span><h3>السدو</h3><small>نسيج بدوي من صوف الأغنام ووبر الإبل، تُصنع منه بيوت الشعر والمفارش.</small></div>
+    <div class="card"><span class="tag">اليونسكو 2010م</span><h3>الصقارة</h3><small>تربية الصقور والصيد بها، ويقام لها مهرجان الملك عبدالعزيز للصقور.</small></div>
+    <div class="card"><span class="tag">اليونسكو 2019م</span><h3>النخلة</h3><small>المعارف والمهارات المرتبطة بزراعة النخيل، ورمز في شعار الدولة.</small></div>
+    <div class="card"><span class="tag">في كل المناطق</span><h3>الشعر النبطي</h3><small>شعر بلهجة أهل الجزيرة العربية، له مكانة كبيرة في المجالس والمسابقات.</small></div>
+    <div class="card"><span class="tag">اللباس</span><h3>الثوب والشماغ والبشت</h3><small>الرجل يلبس الثوب والغترة أو الشماغ مع العقال، والبشت في المناسبات الرسمية، وتلبس المرأة العباءة.</small></div>
+    <div class="card"><span class="tag">الضيافة</span><h3>المجلس</h3><small>مكان استقبال الضيوف وتقديم القهوة، وفيه تُتبادل الأخبار والشعر والقصص.</small></div>
+  </div>
+</section>
+
+<section id="vision" hidden>
+  <h2>رؤية المملكة 2030</h2>
+  <p class="lead">أُطلقت في 25 أبريل 2016م بقيادة ولي العهد الأمير محمد بن سلمان، وتقوم على ثلاثة محاور: مجتمع حيوي، واقتصاد مزدهر، ووطن طموح.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">تبوك</span><h3>نيوم</h3><small>منطقة اقتصادية على البحر الأحمر وخليج العقبة، تضم مشاريع مثل ذا لاين وأوكساجون وتروجينا.</small></div>
+    <div class="card"><span class="tag">الرياض</span><h3>القِدية</h3><small>وجهة للترفيه والرياضة والثقافة جنوب غرب الرياض.</small></div>
+    <div class="card"><span class="tag">الساحل الغربي</span><h3>البحر الأحمر</h3><small>وجهة سياحية فاخرة تمتد على عشرات الجزر والشعاب المرجانية.</small></div>
+    <div class="card"><span class="tag">الرياض</span><h3>بوابة الدرعية</h3><small>تطوير الدرعية التاريخية لتكون وجهة ثقافية وسياحية عالمية.</small></div>
+    <div class="card"><span class="tag">العلا</span><h3>تطوير العُلا</h3><small>تحويل العلا إلى متحف مفتوح، مع مهرجانات مثل شتاء طنطورة.</small></div>
+    <div class="card"><span class="tag">الرياض</span><h3>المشاريع الكبرى في الرياض</h3><small>حديقة الملك سلمان، والرياض الخضراء، والمسار الرياضي، وقطار الرياض الذي بدأ تشغيله عام 2024م.</small></div>
+  </div>
+  <div class="card">
+    <h3>من أبرز التحولات</h3>
+    <p class="lead">فتح التأشيرة السياحية للعالم عام 2019م، والسماح للمرأة بقيادة السيارة عام 2018م، ونمو قطاع الترفيه، وتسمية عام 2026م «عام الذكاء الاصطناعي».</p>
+  </div>
+</section>
+
+<section id="quiz" hidden>
+  <h2>اختبر معلوماتك</h2>
+  <div class="card q" id="quizBox"></div>
+</section>
+
+<p class="note">المعلومات للتعريف العام، والأرقام تقريبية وفق آخر المصادر المتاحة. <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
+</main>
+
+<script>
+const kings=[
+ {n:"الملك عبدالعزيز بن عبدالرحمن آل سعود",r:"1932 – 1953م",b:"وُلد في الرياض نحو 1876م · توفي 1953م",s:"المؤسس. استرد الرياض عام 1902م ووحّد البلاد على مدى ثلاثين عاماً.",a:["توحيد المملكة وإعلان اسمها عام 1932م","اكتشاف النفط عام 1938م ومنح الامتياز لشركة أمريكية","مشاركة المملكة في تأسيس الأمم المتحدة وجامعة الدول العربية 1945م","إنشاء مجلس الوزراء قبيل وفاته عام 1953م"]},
+ {n:"الملك سعود بن عبدالعزيز",r:"1953 – 1964م",b:"وُلد 1902م · توفي 1969م",s:"أول ملك من أبناء المؤسس، وأول رئيس لمجلس الوزراء.",a:["تأسيس جامعة الملك سعود عام 1957م","افتتاح مدارس البنات النظامية عام 1960م","التوسعة السعودية الأولى للمسجد النبوي","إنشاء عدد من الوزارات"]},
+ {n:"الملك فيصل بن عبدالعزيز",r:"1964 – 1975م",b:"وُلد 1906م · توفي 1975م",s:"عُرف بحنكته السياسية، ومثّل المملكة في توقيع ميثاق الأمم المتحدة عام 1945م.",a:["دعم تأسيس منظمة المؤتمر الإسلامي عام 1969م","قرار حظر النفط عام 1973م","التوسع في تعليم البنات وإطلاق خطط التنمية الخمسية عام 1970م","إدخال البث التلفزيوني"]},
+ {n:"الملك خالد بن عبدالعزيز",r:"1975 – 1982م",b:"وُلد 1913م · توفي 1982م",s:"عُرف بالبساطة والقرب من الناس، وشهد عهده طفرة اقتصادية كبيرة.",a:["تأسيس مجلس التعاون الخليجي عام 1981م","إنشاء مدينتي الجبيل وينبع الصناعيتين","التوسع في الطرق والمستشفيات والجامعات"]},
+ {n:"الملك فهد بن عبدالعزيز",r:"1982 – 2005م",b:"وُلد 1921م · توفي 2005م",s:"أول وزير للمعارف، واتخذ لقب خادم الحرمين الشريفين عام 1986م.",a:["أكبر توسعة للحرمين الشريفين حتى وقتها","إنشاء مجمع الملك فهد لطباعة المصحف الشريف 1984م","افتتاح جسر الملك فهد مع البحرين 1986م","إصدار النظام الأساسي للحكم ونظام الشورى 1992م"]},
+ {n:"الملك عبدالله بن عبدالعزيز",r:"2005 – 2015م",b:"وُلد 1924م · توفي 2015م",s:"قاد الحرس الوطني عقوداً، واهتم بالتعليم والحوار.",a:["برنامج خادم الحرمين الشريفين للابتعاث الخارجي 2005م","إنشاء هيئة البيعة 2006م","تأسيس جامعة الملك عبدالله للعلوم والتقنية (كاوست) 2009م","تعيين المرأة في مجلس الشورى 2013م","توسعة المسجد الحرام الكبرى"]},
+ {n:"الملك سلمان بن عبدالعزيز",r:"2015م – الآن",b:"وُلد 31 ديسمبر 1935م",s:"أمير منطقة الرياض قرابة خمسين عاماً، ثم وزير الدفاع وولي العهد، وتولى الحكم في 23 يناير 2015م.",a:["إطلاق رؤية المملكة 2030 عام 2016م","مبايعة الأمير محمد بن سلمان ولياً للعهد 2017م","السماح للمرأة بقيادة السيارة 2018م","استحداث يوم التأسيس 2022م ويوم العلم 2023م","فوز الرياض بإكسبو 2030 واستضافة كأس العالم 2034"],now:true}
+];
+const kl=document.getElementById('kingList');
+kings.forEach((k,i)=>{
+  const b=document.createElement('button');
+  b.className='card king';b.setAttribute('aria-expanded','false');
+  b.innerHTML=`<div class="num">${i+1}</div><div><h3>${k.n}${k.now?'<span class="now">الملك الحالي</span>':''}</h3>
+  <div class="meta">فترة الحكم: ${k.r} · ${k.b}</div><p>${k.s}</p>
+  <div class="more"><b>أبرز الإنجازات:</b><ul>${k.a.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <span class="toggle">عرض الإنجازات</span></div>`;
+  b.onclick=()=>{const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('.toggle').textContent=o?'إخفاء':'عرض الإنجازات'};
+  kl.appendChild(b);
+});
+
+const regions=[
+ ["الرياض","الرياض","العاصمة ومركز الحكم والاقتصاد، وفيها الدرعية التاريخية.",["الخرج","المجمعة","الدوادمي","وادي الدواسر"]],
+ ["مكة المكرمة","مكة المكرمة","فيها المسجد الحرام والكعبة المشرفة، وأكبر مدينة ساحلية جدة.",["جدة","الطائف","رابغ","القنفذة"]],
+ ["المدينة المنورة","المدينة المنورة","فيها المسجد النبوي، ومحافظة العلا الأثرية.",["ينبع","العلا","بدر","خيبر"]],
+ ["المنطقة الشرقية","الدمام","أكبر المناطق مساحة، ومركز صناعة النفط.",["الأحساء","الخبر","الظهران","الجبيل","القطيف"]],
+ ["القصيم","بريدة","سلة غذاء المملكة، مشهورة بالتمور.",["عنيزة","الرس","البكيرية"]],
+ ["عسير","أبها","جبال خضراء ومناخ معتدل صيفاً.",["خميس مشيط","بيشة","النماص"]],
+ ["تبوك","تبوك","فيها مشروع نيوم وساحل خليج العقبة.",["ضباء","الوجه","أملج","تيماء"]],
+ ["حائل","حائل","موطن حاتم الطائي والفنون الصخرية.",["بقعاء","الغزالة"]],
+ ["الحدود الشمالية","عرعر","على الحدود مع العراق والأردن.",["رفحاء","طريف"]],
+ ["جازان","جازان","سهول زراعية وجزر فرسان في البحر الأحمر.",["صبيا","أبو عريش","فرسان"]],
+ ["نجران","نجران","تاريخ عريق وقصر الإمارة الطيني ومنطقة حمى.",["شرورة","حبونا"]],
+ ["الباحة","الباحة","غابات وقرى أثرية مثل ذي عين.",["بلجرشي","المندق"]],
+ ["الجوف","سكاكا","مشهورة بالزيتون وقلعة زعبل ودومة الجندل.",["دومة الجندل","القريات"]]
+];
+const rl=document.getElementById('regionList');
+function drawRegions(q=''){
+  rl.innerHTML='';
+  regions.filter(r=>!q||(r[0]+r[1]+r[3].join(' ')).includes(q)).forEach(r=>{
+    const d=document.createElement('div');d.className='card';
+    d.innerHTML=`<span class="tag">العاصمة: ${r[1]}</span><h3>منطقة ${r[0]}</h3><small>${r[2]}</small><small><b>من مدنها:</b> ${r[3].join('، ')}</small>`;
+    rl.appendChild(d);
+  });
+  if(!rl.children.length) rl.innerHTML='<p class="lead">لا توجد نتائج. جرّب اسم منطقة أو مدينة أخرى.</p>';
+}
+drawRegions();
+document.getElementById('regionSearch').oninput=e=>drawRegions(e.target.value.trim());
+
+const qs=[
+ ["في أي عام تأسست الدولة السعودية الأولى؟",["1727م","1824م","1902م","1932م"],0],
+ ["ما عاصمة الدولة السعودية الأولى؟",["الرياض","الدرعية","حائل","جدة"],1],
+ ["متى استرد الملك عبدالعزيز الرياض؟",["1891م","1902م","1925م","1932م"],1],
+ ["في أي تاريخ يوافق اليوم الوطني السعودي؟",["22 فبراير","11 مارس","23 سبتمبر","25 أبريل"],2],
+ ["كم عدد ملوك المملكة منذ توحيدها؟",["خمسة","ستة","سبعة","ثمانية"],2],
+ ["من أول ملك اتخذ لقب خادم الحرمين الشريفين؟",["الملك فيصل","الملك فهد","الملك عبدالله","الملك سلمان"],1],
+ ["في عهد أي ملك تأسس مجلس التعاون الخليجي؟",["الملك خالد","الملك فيصل","الملك فهد","الملك سعود"],0],
+ ["متى اكتُشف النفط بكميات تجارية في المملكة؟",["1932م","1938م","1945م","1960م"],1],
+ ["ما أول موقع سعودي سُجّل في التراث العالمي؟",["جدة التاريخية","حي الطريف","الحِجر","واحة الأحساء"],2],
+ ["كم عدد المناطق الإدارية في المملكة؟",["11","12","13","15"],2],
+ ["في أي مدينة يقع قصر المصمك؟",["جدة","الرياض","حائل","الطائف"],1],
+ ["أين توجد نافورة الملك فهد، أعلى نافورة في العالم؟",["الدمام","الرياض","جدة","أبها"],2],
+ ["ما الطبق الذي يُطهى في حفرة تحت الأرض؟",["الجريش","المندي","المطبق","السليق"],1],
+ ["ما اسم النقش الملوّن على جدران بيوت عسير؟",["السدو","القط العسيري","المزمار","الرواشين"],1],
+ ["أي عام سُمّي «عام القهوة السعودية»؟",["2019م","2020م","2022م","2024م"],2],
+];
+
+const places=[
+ ["المسجد الحرام","مكة المكرمة","أقدس بقاع الأرض عند المسلمين، وفيه الكعبة المشرفة، ويقصده الملايين للحج والعمرة."],
+ ["المسجد النبوي","المدينة المنورة","ثاني الحرمين الشريفين، وفيه قبر النبي ﷺ والروضة الشريفة."],
+ ["قصر المصمك","الرياض","حصن طيني اقتحمه الملك عبدالعزيز عام 1902م، واليوم متحف يروي قصة التوحيد."],
+ ["الدرعية وحي الطريف","الرياض","عاصمة الدولة السعودية الأولى، بقصورها الطينية ومطاعم البجيري المطلة على وادي حنيفة."],
+ ["حافة العالم","الرياض","منحدرات شاهقة في جبال طويق بإطلالة مفتوحة على الصحراء، شمال غرب الرياض."],
+ ["برج المملكة وبرج الفيصلية","الرياض","معلمان بارزان في سماء الرياض، ولكل منهما منصة مشاهدة."],
+ ["المتحف الوطني","الرياض","يعرض تاريخ الجزيرة العربية من العصور القديمة حتى توحيد المملكة."],
+ ["العلا والحِجر","المدينة المنورة","مقابر نبطية منحوتة، وجبل الفيل، ومبنى مرايا المكسو بالمرايا."],
+ ["جدة التاريخية","مكة المكرمة","حارات البلد وبيوت الرواشين وسوق العلوي."],
+ ["كورنيش جدة ونافورة الملك فهد","مكة المكرمة","واجهة بحرية طويلة، ونافورة يصل ارتفاع مائها إلى نحو 300 متر."],
+ ["الطائف والهدا والشفا","مكة المكرمة","مصيف بطرق جبلية ومزارع الورد الطائفي."],
+ ["أبها والسودة","عسير","جبال تكسوها الغابات والضباب، وقرية رجال ألمع التراثية."],
+ ["جزر فرسان","جازان","أرخبيل في البحر الأحمر بشواطئ وشعاب مرجانية وغزلان."],
+ ["واحة الأحساء وجبل القارة","المنطقة الشرقية","ملايين النخيل وكهوف جبل القارة الباردة صيفاً."],
+ ["إثراء","المنطقة الشرقية","مركز الملك عبدالعزيز الثقافي العالمي في الظهران بمبناه المميز."],
+ ["قلعة زعبل ودومة الجندل","الجوف","قلعة على تل في سكاكا، ومسجد عمر بن الخطاب وسوق دومة الجندل القديمة."],
+ ["نيوم وساحل تبوك","تبوك","شواطئ خليج العقبة الصافية، ووادي الديسة بصخوره الملونة."],
+ ["قصر الإمارة في نجران","نجران","قصر طيني تاريخي، وموقع الأخدود الأثري."]
+];
+const pl=document.getElementById('placeList');
+function drawPlaces(q=''){
+  pl.innerHTML='';
+  places.filter(p=>!q||(p[0]+p[1]+p[2]).includes(q)).forEach(p=>{
+    const d=document.createElement('div');d.className='card';
+    d.innerHTML=`<span class="tag">${p[1]}</span><h3>${p[0]}</h3><small>${p[2]}</small>`;
+    pl.appendChild(d);
+  });
+  if(!pl.children.length) pl.innerHTML='<p class="lead">لا توجد نتائج. جرّب اسماً آخر.</p>';
+}
+drawPlaces();
+document.getElementById('placeSearch').oninput=e=>drawPlaces(e.target.value.trim());
+let qi=0,score=0;
+const box=document.getElementById('quizBox');
+function drawQ(){
+  if(qi>=qs.length){
+    box.innerHTML=`<h3>النتيجة: ${score} من ${qs.length}</h3><p class="lead">${score>=12?'ممتاز! معلوماتك عن المملكة قوية.':score>=8?'جيد، راجع قسمي التاريخ والملوك لتتقن الباقي.':'تصفّح أقسام الدليل ثم حاول مرة أخرى.'}</p><button class="btn" id="again">أعد الاختبار</button>`;
+    document.getElementById('again').onclick=()=>{qi=0;score=0;drawQ()};return;
+  }
+  const [q,o,c]=qs[qi];
+  box.innerHTML=`<div class="progress"><i style="width:${qi/qs.length*100}%"></i></div><span class="eyebrow">السؤال ${qi+1} من ${qs.length}</span><h3>${q}</h3><div class="opts">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div>`;
+  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    box.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.i===c)x.classList.add('right')});
+    if(i===c)score++;else b.classList.add('wrong');
+    const n=document.createElement('button');n.className='btn';n.textContent=qi===qs.length-1?'اعرض النتيجة':'السؤال التالي';
+    n.onclick=()=>{qi++;drawQ()};box.appendChild(n);
+  });
+}
+drawQ();
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const ids=tabs.map(t=>t.dataset.t);
+function show(id){
+  if(!ids.includes(id))id='home';
+  ids.forEach(x=>document.getElementById(x).hidden=x!==id);
+  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.t===id));
+  const a=tabs.find(t=>t.dataset.t===id);a&&a.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+tabs.forEach(t=>t.onclick=()=>{location.hash=t.dataset.t;show(t.dataset.t);window.scrollTo({top:0})});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
